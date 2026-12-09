@@ -16,4 +16,4 @@ Ejecutar la clase principal `Launcher` desde IntelliJ IDEA o mediante Maven (`mv
 
 ## Autores
 * Demis Rios
-* Santiago 
+* Santiago Rivero
