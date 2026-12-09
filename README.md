@@ -15,5 +15,5 @@ Aplicación de escritorio desarrollada en Java 21 y JavaFX para la gestión de r
 Ejecutar la clase principal `Launcher` desde IntelliJ IDEA o mediante Maven (`mvn javafx:run`).
 
 ## Autores
-* [Tu Nombre Completo]
-* [Nombre Completo de tu Compañero]
+* Demis Rios
+* Santiago 
