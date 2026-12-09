@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="680.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+    <top>
+        <VBox spacing="5.0" style="-fx-background-color: #1e293b;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Label text="La Navaja del Barbero - Gestión de Reservas" textFill="WHITE">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+            <Label text="Control de agenda, servicios y estados (Pendiente → Confirmada → En curso → Finalizada)" textFill="#cbd5e1" />
+        </VBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="350.0" spacing="10.0" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+
+            <Label text="Datos de la Reserva">
+                <font>
+                    <Font name="System Bold" size="15.0" />
+                </font>
+            </Label>
+
+            <Label text="Cliente:" />
+            <HBox spacing="5.0">
+                <ComboBox fx:id="cbCliente" prefWidth="230.0" promptText="Seleccione cliente..." />
+                <Button fx:id="btnNuevoCliente" onAction="#abrirVentanaCliente" prefWidth="85.0" text="+ Nuevo" />
+            </HBox>
+
+            <HBox spacing="10.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Fecha (Desde hoy):" />
+                    <DatePicker fx:id="dpFecha" prefWidth="165.0" />
+                </VBox>
+                <VBox spacing="4.0">
+                    <Label text="Hora (10:00 - 20:00):" />
+                    <TextField fx:id="txtHora" prefWidth="140.0" promptText="Ej: 14:30" />
+                </VBox>
+            </HBox>
+
+            <Label text="Tipo de Servicio:" />
+            <ComboBox fx:id="cbTipoServicio" onAction="#cambiarFormularioServicio" prefWidth="320.0" />
+
+            <!-- Panel dinámico: Corte de Cabello -->
+            <VBox fx:id="panelCorte" spacing="6.0" style="-fx-background-color: #eef2ff; -fx-padding: 8; -fx-background-radius: 5;">
+                <Label text="Detalle Corte de Cabello ($7.000 c/30 min)">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <ComboBox fx:id="cbEstiloCorte" prefWidth="300.0" promptText="Estilo (clásico, degradado, rapado)" />
+                <ComboBox fx:id="cbDuracionCorte" prefWidth="300.0" promptText="Duración (30 o 60 min)" />
+                <TextField fx:id="txtAsesoriaCorte" promptText="Solicitar asesoría (opcional)" />
+            </VBox>
+
+            <!-- Panel dinámico: Arreglo de Barba -->
+            <VBox fx:id="panelBarba" managed="false" spacing="6.0" style="-fx-background-color: #fef3c7; -fx-padding: 8; -fx-background-radius: 5;" visible="false">
+                <Label text="Detalle Arreglo de Barba ($6.000 / +$3.000 si 45m)">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <TextField fx:id="txtBarbero" promptText="Nombre del barbero (3 a 40 caracteres)" />
+                <ComboBox fx:id="cbDuracionBarba" prefWidth="300.0" promptText="Duración (30 o 45 min)" />
+                <TextField fx:id="txtAsesoriaBarba" promptText="Solicitar asesoría (opcional)" />
+            </VBox>
+
+            <!-- Panel dinámico: Cuidado Facial -->
+            <VBox fx:id="panelFacial" managed="false" spacing="6.0" style="-fx-background-color: #dcfce7; -fx-padding: 8; -fx-background-radius: 5;" visible="false">
+                <Label text="Detalle Cuidado Facial ($10.000 / +$4.000 masaje)">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <ComboBox fx:id="cbTipoFacial" prefWidth="300.0" promptText="Tipo (afeitado clásico, limpieza facial, mascarilla)" />
+                <CheckBox fx:id="chkMasaje" text="¿Incluye masaje facial? (+$4.000)" />
+                <TextField fx:id="txtProductos" promptText="Registrar productos utilizados" />
+            </VBox>
+
+            <Separator />
+
+            <HBox spacing="8.0">
+                <Button fx:id="btnGuardar" onAction="#guardarReserva" prefWidth="155.0" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" text="Registrar Reserva" />
+                <Button fx:id="btnActualizar" onAction="#actualizarReserva" prefWidth="155.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Guardar Cambios" />
+            </HBox>
+            <Button fx:id="btnLimpiar" onAction="#limpiarFormulario" prefWidth="320.0" text="Limpiar Formulario" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Buscar en tiempo real:">
+                    <font><Font name="System Bold" size="12.0" /></font>
+                </Label>
+                <TextField fx:id="txtBuscar" prefWidth="320.0" promptText="Filtrar por código, cliente, servicio o estado..." />
+                <Label fx:id="lblContadorCupos" text="Cupos activos: -" textFill="#475569" />
+            </HBox>
+
+            <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="135.0" text="Código" />
+                    <TableColumn fx:id="colCliente" prefWidth="145.0" text="Cliente" />
+                    <TableColumn fx:id="colFecha" prefWidth="90.0" text="Fecha" />
+                    <TableColumn fx:id="colHora" prefWidth="65.0" text="Hora" />
+                    <TableColumn fx:id="colServicio" prefWidth="75.0" text="Servicio" />
+                    <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
+                    <TableColumn fx:id="colPrecio" prefWidth="80.0" text="Precio" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <Button fx:id="btnAvanzarEstado" onAction="#avanzarEstadoReserva" style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;" text="Avanzar Estado →" />
+                <Button fx:id="btnEliminar" onAction="#eliminarReserva" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar Reserva" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
